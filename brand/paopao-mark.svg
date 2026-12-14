@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="407" height="548" viewBox="308 238 407 548" role="img" aria-label="泡泡音乐 Paopao">
+  <title>泡泡音乐 Paopao</title>
+  <desc>图形标识：P 形，竖干与气泡碗。透明底，单色可换。</desc>
+  <g fill="#4ADE80">
+    <rect x="308" y="238" width="134" height="548" rx="26"/>
+    <path fill-rule="evenodd" d="M410 238 H539 A176 176 0 0 1 539 590 H410 Z M577 342 a72 72 0 1 0 0 144 a72 72 0 1 0 0 -144 Z"/>
+  </g>
+</svg>

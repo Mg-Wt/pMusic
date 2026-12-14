@@ -1,0 +1,17 @@
+# Xcode 构建产物
+build/
+DerivedData/
+*.xcuserdatad
+*.xcuserstate
+
+# 工具内部数据
+.zcode/
+
+# macOS
+.DS_Store
+
+# 本地敏感凭据
+*.keystore
+*.p12
+*.p8
+*.mobileprovision

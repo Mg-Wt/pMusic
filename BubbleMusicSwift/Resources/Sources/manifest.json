@@ -1,0 +1,161 @@
+{
+  "sources": {
+    "changqing": {
+      "id": "changqing",
+      "name": "长青SVIP音源",
+      "version": "1.3.0",
+      "description": "音源更新，关注微信公众号: 元力菌",
+      "author": "SVIP",
+      "file": "changqing.js",
+      "sha": "559123ad822201b2e7c21fc3176a1176785280c2",
+      "etag": "\"559123ad822201b2e7c21fc3176a1176785280c2\"",
+      "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js",
+      "syncedAt": "2026-12-07T07:18:04.883847+00:00"
+    },
+    "feichangdao": {
+      "id": "feichangdao",
+      "name": "非常刀",
+      "version": "v5",
+      "description": "聚合音源，进群链接 https://t.me/gydjlfk",
+      "author": "群主要进去",
+      "file": "feichangdao.js",
+      "sha": "c1724ef140e03bdca336bb92c397c4d0a5a26199",
+      "etag": "\"c1724ef140e03bdca336bb92c397c4d0a5a26199\"",
+      "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js",
+      "syncedAt": "2026-12-07T07:18:07.577026+00:00"
+    },
+    "fish": {
+      "id": "fish",
+      "name": "fish_music",
+      "version": "1.9.0",
+      "description": "交流群组:https://t.me/yus_share",
+      "author": "大鱼吃小鱼",
+      "file": "fish.js",
+      "sha": "1a0bfa2edb6ec5fcee1677e86830cdc53f0c472e",
+      "etag": "\"1a0bfa2edb6ec5fcee1677e86830cdc53f0c472e\"",
+      "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js",
+      "syncedAt": "2026-12-07T07:18:19.693708+00:00"
+    },
+    "helloworld": {
+      "id": "helloworld",
+      "name": "𝖧౿ᥣᥣ𝗈 Ԝ𝗈𝗋ᥣᑯ",
+      "version": "260925",
+      "description": "每天都要开心哦,无论如何...",
+      "author": "hello world",
+      "file": "helloworld.js",
+      "sha": "9072550b4b65d8a5135201a86c404e7873719202",
+      "etag": "\"9072550b4b65d8a5135201a86c404e7873719202\"",
+      "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
+      "syncedAt": "2026-12-07T07:18:23.490411+00:00"
+    },
+    "huanyin": {
+      "id": "huanyin",
+      "name": "幻音音源",
+      "version": "v3",
+      "description": "",
+      "author": "竹佀",
+      "file": "huanyin.js",
+      "sha": "e4970d8cdb6445cf307308e37b42a06d8373e332",
+      "etag": "\"e4970d8cdb6445cf307308e37b42a06d8373e332\"",
+      "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js",
+      "syncedAt": "2026-12-07T07:18:25.386964+00:00"
+    },
+    "hyw": {
+      "id": "hyw",
+      "name": "HYWmusic_公益版",
+      "version": "v1.2.0",
+      "description": "qq群：1094095648；965503129",
+      "author": "Ryn",
+      "file": "hyw.js",
+      "sha": "023e0bcf40edebb33613d557c399abe5430eb1bc",
+      "etag": "\"023e0bcf40edebb33613d557c399abe5430eb1bc\"",
+      "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js",
+      "syncedAt": "2026-12-07T07:18:28.097014+00:00"
+    },
+    "jiexiang": {
+      "id": "jiexiang",
+      "name": "杰翔聚合音源",
+      "version": "2.3.0",
+      "description": "全平台支持flac，wy，qq，kw，kg支持母带",
+      "author": "https://qm.qq.com/cgi-bin/qm/qr?k=dEBGYbmu1lIRp7bAgHFim0W1uDsYl9v5&jump_from=webapi&authKey=fmTG96MhfqDQ5KARA/OvnuWAigCAloClvYhtSiEQd0jQneXmGons54BwlAh1+bUi",
+      "file": "jiexiang.js",
+      "sha": "389b95d0359ccd1f1c3edace490ccb32fa9f4f20",
+      "etag": "\"389b95d0359ccd1f1c3edace490ccb32fa9f4f20\"",
+      "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/jiexiang/latest.js",
+      "syncedAt": "2026-12-07T07:18:34.335009+00:00"
+    },
+    "juhe": {
+      "id": "juhe",
+      "name": "聚合API接口 (CF)",
+      "version": "3",
+      "description": "v3",
+      "author": "lerd",
+      "file": "juhe.js",
+      "sha": "da25829e493dd37554aecc9e59b2272eb75874b8",
+      "etag": "\"da25829e493dd37554aecc9e59b2272eb75874b8\"",
+      "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/juhe/latest.js",
+      "syncedAt": "2026-12-07T07:18:37.347022+00:00"
+    },
+    "qdy": {
+      "id": "qdy",
+      "name": "全豆要[聚合音源]",
+      "version": "9.3 93特供版 DeepSeek优化",
+      "description": "迭代9.3版本，聚合 星海/溯音/念心/长青/歌一刀专属汽水音乐，多链路自动回退",
+      "author": "全豆要 and Gemini优化 Toskysun去混淆 TZB679兼容性处理",
+      "file": "qdy.js",
+      "sha": "d861aa245dfe83a64ec55f3a51351f844335de4e",
+      "etag": "\"d861aa245dfe83a64ec55f3a51351f844335de4e\"",
+      "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qdy/latest.js",
+      "syncedAt": "2026-12-07T07:18:38.963449+00:00"
+    },
+    "qingliang": {
+      "id": "qingliang",
+      "name": "轻量音源（四平台多源并行）",
+      "version": "2.1.0",
+      "description": "QQ/网易/酷狗/酷我多线路并发取链，谁先通过音频头校验用谁；含超时取消与冷却。",
+      "author": "本地定制",
+      "file": "qingliang.js",
+      "sha": "137716abd28c6ec3449ee661e686816f30545370",
+      "etag": "\"137716abd28c6ec3449ee661e686816f30545370\"",
+      "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js",
+      "syncedAt": "2026-12-07T07:18:40.712144+00:00"
+    },
+    "suyin": {
+      "id": "suyin",
+      "name": "溯音音源",
+      "version": "v1",
+      "description": "集成QQ、网易、酷我、咪咕音乐平台 ，QQ群1078955749",
+      "author": "竹佀",
+      "file": "suyin.js",
+      "sha": "e6b7f1f46c7e9934743b9286eb979405f123ec67",
+      "etag": "\"e6b7f1f46c7e9934743b9286eb979405f123ec67\"",
+      "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
+      "syncedAt": "2026-12-07T07:18:42.974094+00:00"
+    },
+    "xinghai": {
+      "id": "xinghai",
+      "name": "星海音乐源",
+      "version": "v3.2.22",
+      "description": "GDAPI | 聚合 | ChKSz API | 全平台支持 24bit FLAC；QQ 音源部分时段不可用（会尽量维持）｜建议与反馈：https://yy1.zddyr.top/survey.php?k=192ee708d4721bc9077f8f1738296c1b",
+      "author": "万去了了 / 科学大魔王",
+      "file": "xinghai.js",
+      "sha": "29e4d57f9fe4f376603c108ffd2a01177f090626",
+      "etag": "\"29e4d57f9fe4f376603c108ffd2a01177f090626\"",
+      "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
+      "syncedAt": "2026-12-07T07:18:45.217246+00:00"
+    },
+    "xinglan": {
+      "id": "xinglan",
+      "name": "星澜聚合音源 (StellarWave)",
+      "version": "v4.0.2",
+      "description": "星澜 v4.0.2 与墨澜 v2.3.6 融合版：落月 QQ 主线路 + 云记（海堂）/HYWmusic/星海/念心等备用后端，支持母带/全景声/汽水音乐",
+      "author": "星澜团队",
+      "file": "xinglan.js",
+      "sha": "f12581f4d2b05b6585480fd3436595836f91040a",
+      "etag": "\"f12581f4d2b05b6585480fd3436595836f91040a\"",
+      "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js",
+      "syncedAt": "2026-12-07T07:18:49.447371+00:00"
+    }
+  },
+  "lastSync": "2026-12-07T07:19:00.264918+00:00"
+}

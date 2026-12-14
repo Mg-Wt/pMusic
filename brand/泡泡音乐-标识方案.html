@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泡泡音乐 · 新标识方案</title>
+<style>
+  :root{
+    --bg:#0b0b0d;
+    --surface:#141416;
+    --surface-2:#1b1b1e;
+    --fg:#f4f4f6;
+    --muted:#8b8b93;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.14);
+    --accent:#4ADE80;
+    --accent-deep:#1c9b56;
+    --ink:#0B1F13;
+    --pad:clamp(20px,4.5vw,64px);
+    --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+    --disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",Arial,sans-serif;
+    --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;
+    /* 预览底色，被底栏开关切换 */
+    --plate:#141416;
+    --plate-grid:rgba(255,255,255,.055);
+  }
+  html.light-plate{
+    --plate:#f2f2f0;
+    --plate-grid:rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);
+    font-family:var(--sans);font-size:15px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+  h1,h2,h3,h4{margin:0;font-family:var(--disp);font-weight:600;letter-spacing:-.01em}
+  p{margin:0}
+  svg{display:block}
+  .icon{width:100%;height:auto;border-radius:23%}
+
+  /* ---------- top ---------- */
+  .top{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:26px 0;border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .top b{color:var(--fg);font-weight:600}
+  .top .dot{color:var(--accent)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(44px,7vw,90px) 0 clamp(34px,5vw,60px)}
+  .hero .eyebrow{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:26px;
+  }
+  .hero h1{
+    font-size:clamp(38px,7vw,84px);line-height:.98;letter-spacing:-.035em;
+    font-weight:600;max-width:14em;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero .lede{
+    margin-top:26px;max-width:46ch;color:var(--muted);font-size:16px;line-height:1.75;
+  }
+  .problema{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
+    margin-top:clamp(34px,5vw,56px);background:var(--line);
+    border:1px solid var(--line);
+  }
+  .problema div{background:var(--bg);padding:22px 22px 24px}
+  .problema span{
+    display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;
+    color:var(--accent);margin-bottom:10px;
+  }
+  .problema strong{display:block;font-size:14.5px;font-weight:600;margin-bottom:4px}
+  .problema p{color:var(--muted);font-size:13.5px;line-height:1.6}
+  .old{
+    display:flex;align-items:center;gap:18px;margin-top:28px;
+    padding:16px 18px;border:1px solid var(--line);background:var(--surface);
+  }
+  .old img{width:56px;height:56px;flex:0 0 auto;border-radius:13px;object-fit:cover;filter:saturate(.85)}
+  .old-copy{display:grid;gap:2px;min-width:0}
+  .old .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+  .old b{display:block;font-size:14px;font-weight:600}
+  .old p{font-size:12.5px;color:var(--muted)}
+
+  /* ---------- section ---------- */
+  section{padding:clamp(46px,7vw,88px) 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;gap:22px;align-items:baseline;margin-bottom:clamp(26px,4vw,44px)}
+  .sec-no{
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent);
+    flex:0 0 auto;padding-top:6px;
+  }
+  .sec-head h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em}
+  .sec-head p{color:var(--muted);font-size:14px;margin-top:6px;max-width:52ch}
+
+  /* ---------- compare ---------- */
+  .cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);
+    padding:0;display:flex;flex-direction:column;overflow:hidden;
+  }
+  .card-plate{
+    padding:clamp(24px,3vw,38px);display:grid;place-items:center;
+    background:
+      linear-gradient(var(--plate-grid) 1px,transparent 1px) 0 0/100% 24px,
+      linear-gradient(90deg,var(--plate-grid) 1px,transparent 1px) 0 0/24px 100%,
+      var(--plate);
+    border-bottom:1px solid var(--line);
+  }
+  .card-plate .icon{width:min(62%,190px)}
+  .card-body{padding:20px 20px 22px}
+  .card-body .kicker{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--accent);
+    text-transform:uppercase;margin-bottom:8px;
+  }
+  .card-body h3{font-size:19px;letter-spacing:-.015em}
+  .card-body .name{
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);
+    text-transform:uppercase;margin-top:3px;
+  }
+  .card-body p{color:var(--muted);font-size:13px;line-height:1.65;margin-top:12px}
+  .sizes{
+    display:flex;align-items:flex-end;gap:14px;margin-top:16px;
+    padding-top:16px;border-top:1px solid var(--line);
+  }
+  .sizes figure{margin:0;text-align:center}
+  .sizes .icon{width:auto}
+  .sizes figcaption{
+    font-family:var(--mono);font-size:9.5px;color:var(--muted);
+    margin-top:7px;letter-spacing:.08em;
+  }
+
+  /* ---------- direction blocks ---------- */
+  .dir{
+    display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1fr);
+    gap:clamp(26px,5vw,64px);align-items:center;
+    padding:clamp(30px,4vw,48px) 0;
+  }
+  .dir + .dir{border-top:1px dashed var(--line-strong)}
+  .dir-art{
+    background:var(--plate);border:1px solid var(--line);
+    padding:clamp(26px,4vw,52px);display:grid;place-items:center;position:relative;
+  }
+  .dir-art .icon{width:min(100%,300px)}
+  .dir-art .badge{
+    position:absolute;top:14px;left:14px;font-family:var(--mono);font-size:10px;
+    letter-spacing:.16em;color:var(--muted);text-transform:uppercase;
+  }
+  .dir-copy .kicker{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;
+    color:var(--accent);text-transform:uppercase;margin-bottom:10px;
+  }
+  .dir-copy h3{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em}
+  .dir-copy .names{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--muted);margin-top:8px}
+  .dir-copy .desc{color:var(--muted);font-size:14.5px;line-height:1.75;margin-top:18px;max-width:46ch}
+  .why{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+  .why li{
+    position:relative;padding-left:16px;font-size:13.5px;
+    color:var(--fg);line-height:1.6;
+  }
+  .why li::before{
+    content:"";position:absolute;left:0;top:9px;width:5px;height:5px;
+    background:var(--accent);border-radius:1px;
+  }
+  .why b{font-weight:600}
+  .tokens{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;
+  }
+  .chip{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+    border:1px solid var(--line-strong);padding:4px 9px;color:var(--muted);
+  }
+
+  /* ---------- size test ---------- */
+  .striptest{
+    background:var(--plate);border:1px solid var(--line);
+    padding:clamp(24px,4vw,44px);
+    display:flex;align-items:flex-end;justify-content:center;
+    gap:clamp(18px,5vw,54px);flex-wrap:wrap;
+  }
+  .striptest figure{margin:0;text-align:center}
+  .striptest figcaption{
+    font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);margin-top:10px;
+  }
+  .home{
+    margin-top:18px;background:var(--plate);border:1px solid var(--line);
+    padding:clamp(24px,4vw,40px);display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:clamp(16px,3vw,26px);
+    justify-items:center;
+  }
+  .home .app{display:grid;justify-items:center;gap:7px;width:100%}
+  .home .app .icon{width:100%;border-radius:23%}
+  .home .app span{font-size:10.5px;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+  .ph{width:100%;aspect-ratio:1;border-radius:23%;background:var(--surface-2);border:1px solid var(--line)}
+
+  /* ---------- lockup ---------- */
+  .lockups{display:grid;gap:16px}
+  .lock{
+    background:var(--plate);border:1px solid var(--line);
+    padding:clamp(24px,4vw,40px);
+    display:flex;align-items:center;gap:clamp(16px,2.6vw,26px);
+    flex-wrap:wrap;
+  }
+  .lock .ic{width:clamp(48px,7vw,64px);flex:0 0 auto}
+  .lock .ic .icon{width:100%;border-radius:24%}
+  .lock .txt{display:grid;gap:2px}
+  .lock .txt .cn{
+    font-family:var(--disp);font-weight:600;font-size:clamp(24px,3.4vw,34px);
+    letter-spacing:.02em;line-height:1.15;color:var(--fg);
+  }
+  .lock .txt .en{
+    font-family:var(--mono);font-size:clamp(9px,1.1vw,11px);letter-spacing:.42em;
+    color:var(--muted);text-transform:uppercase;
+  }
+  html.light-plate .lock .txt .cn{color:#141416}
+  .lock .note{
+    margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+    color:var(--muted);text-transform:uppercase;
+  }
+
+  /* ---------- palette ---------- */
+  .pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+  .pal div{background:var(--bg);padding:16px 16px 18px}
+  .swatch{height:56px;border-radius:2px;margin-bottom:12px;border:1px solid var(--line)}
+  .pal b{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em}
+  .pal span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+
+  /* ---------- naming table ---------- */
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);font-weight:500;border-bottom:1px solid var(--line-strong);
+  }
+  td b{font-weight:600}
+  td .lat{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted)}
+  td.no{color:var(--muted)}
+  tr.pick td{background:rgba(74,222,128,.055)}
+  tr.pick td:first-child{box-shadow:inset 2px 0 0 var(--accent)}
+
+  /* ---------- ship ---------- */
+  .ship{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .ship article{background:var(--surface);border:1px solid var(--line);padding:20px}
+  .ship h4{font-size:14px;margin-bottom:12px;font-weight:600}
+  .ship ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ship li{font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.5;word-break:break-all}
+  .ship li::before{content:"· ";color:var(--accent)}
+
+  /* ---------- footer / controls ---------- */
+  .foot{
+    border-top:1px solid var(--line);padding:34px 0 70px;
+    display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    color:var(--muted);font-size:12px;
+  }
+  .foot .sig{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  .dock{
+    position:fixed;right:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);z-index:20;
+    display:flex;align-items:center;gap:0;
+    background:rgba(20,20,22,.86);border:1px solid var(--line-strong);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    padding:4px;box-shadow:0 14px 40px rgba(0,0,0,.45);
+  }
+  .dock button{
+    appearance:none;border:0;background:transparent;color:var(--muted);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    padding:9px 14px;cursor:pointer;transition:color .16s, background .16s;
+  }
+  .dock button:hover{color:var(--fg)}
+  .dock button[aria-pressed="true"]{color:var(--ink);background:var(--accent)}
+
+  @media (max-width:900px){
+    .cmp{grid-template-columns:1fr}
+    .dir{grid-template-columns:1fr}
+    .problema{grid-template-columns:1fr}
+    .dir-art{order:-1}
+  }
+  @media (max-width:520px){
+    .sec-head{gap:12px}
+    .lock .note{margin-left:0;width:100%}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 图标源 ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- A · 泡裂：实心圆被一颗正在离开的泡咬掉右上一角 -->
+    <mask id="mA" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <circle cx="704" cy="348" r="124" fill="#000"/>
+    </mask>
+    <!-- B · 三泡：三颗气泡沿对角升起，最大一颗留着同心波 -->
+    <mask id="mB" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <circle cx="364" cy="587" r="88" fill="#000"/>
+      <circle cx="364" cy="587" r="58" fill="#fff"/>
+    </mask>
+  </defs>
+
+  <symbol id="ic-a" viewBox="0 0 1024 1024">
+    <rect width="1024" height="1024" fill="var(--ic-bg,#141715)"/>
+    <g fill="var(--ic-fg,#4ADE80)">
+      <circle cx="501" cy="530" r="300" mask="url(#mA)"/>
+      <circle cx="796" cy="268" r="56"/>
+    </g>
+  </symbol>
+
+  <symbol id="ic-b" viewBox="0 0 1024 1024">
+    <rect width="1024" height="1024" fill="var(--ic-bg,#141715)"/>
+    <g fill="var(--ic-fg,#4ADE80)">
+      <circle cx="356" cy="614" r="150" mask="url(#mB)"/>
+      <circle cx="576" cy="474" r="105"/>
+      <circle cx="746" cy="334" r="72"/>
+    </g>
+  </symbol>
+
+  <symbol id="ic-c" viewBox="0 0 1024 1024">
+    <rect width="1024" height="1024" fill="var(--ic-bg,#141715)"/>
+    <g fill="var(--ic-fg,#4ADE80)">
+      <rect x="308" y="238" width="134" height="548" rx="26"/>
+      <path fill-rule="evenodd" d="M410 238 H539 A176 176 0 0 1 539 590 H410 Z M577 342 a72 72 0 1 0 0 144 a72 72 0 1 0 0 -144 Z"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="wrap">
+
+  <header class="top">
+    <span><b>泡泡音乐</b> · 标识方案</span>
+    <span class="dot">●</span>
+    <span>已选定 · C · P 泡</span>
+  </header>
+
+  <section class="hero" style="border-top:0">
+    <p class="eyebrow">Brand identity · icon system</p>
+    <h1>一颗泡，<em>正在升起来</em>。</h1>
+    <p class="lede">
+      现在这个 App 图标是黑胶虚线圈、绿色音符和一条拖尾弧线叠在一起，元素太多、渐变太杂，
+      缩到通知栏尺寸就糊成一团，也没说清「这是谁」。下面三个方向都只保留一个母题，
+      单色可读，为 60pt 和 1024pt 同时画。
+    </p>
+
+    <div class="problema">
+      <div>
+        <span>问题 01</span>
+        <strong>元素过载</strong>
+        <p>虚线圈 + 音符 + 拖尾 + 内外发光，四层信息抢同一个位置。</p>
+      </div>
+      <div>
+        <span>问题 02</span>
+        <strong>没有母题</strong>
+        <p>「音符」是所有播放器都在用的符号，看不出与「泡泡」的关系。</p>
+      </div>
+      <div>
+        <span>问题 03</span>
+        <strong>尺寸不成立</strong>
+        <p>虚线圈在 60pt 下退化成噪点，拖尾弧线几乎消失。</p>
+      </div>
+    </div>
+
+    <div class="old">
+      <img src="legacy-icon.png" alt="当前 App 图标" width="56" height="56">
+      <div class="old-copy">
+        <span class="tag">当前图标</span>
+        <b>黑胶 + 音符 + 弧线</b>
+        <p>四层叠加、两处渐变，主体偏小。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 01 三方向 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <div>
+        <h2>三个方向</h2>
+        <p>造型语言互不重叠：A 用负形切，B 用点阵排列，C 用笔画构字。选中一个再往下看细节。</p>
+      </div>
+    </div>
+
+    <div class="cmp">
+      <article class="card">
+        <div class="card-plate">
+          <svg class="icon" viewBox="0 0 1024 1024"><use href="#ic-a"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="kicker">方向 A</p>
+          <h3>泡裂</h3>
+          <p class="name">Bubble split</p>
+          <p>一个实心圆被右上角咬掉一口，一颗小泡刚刚脱离。负形切口既是缺口，也是声音离开的方向。</p>
+          <div class="sizes">
+            <figure>
+              <svg class="icon" style="width:60px" viewBox="0 0 1024 1024"><use href="#ic-a"/></svg>
+              <figcaption>60</figcaption>
+            </figure>
+            <figure>
+              <svg class="icon" style="width:40px" viewBox="0 0 1024 1024"><use href="#ic-a"/></svg>
+              <figcaption>40</figcaption>
+            </figure>
+            <figure>
+              <svg class="icon" style="width:29px" viewBox="0 0 1024 1024"><use href="#ic-a"/></svg>
+              <figcaption>29</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-plate">
+          <svg class="icon" viewBox="0 0 1024 1024"><use href="#ic-b"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="kicker">方向 B</p>
+          <h3>三泡</h3>
+          <p class="name">Bubble rise</p>
+          <p>三颗直径递增的气泡沿对角线升起，最大那颗留着同心波。可读成气泡串，也可读成一串上行音。</p>
+          <div class="sizes">
+            <figure>
+              <svg class="icon" style="width:60px" viewBox="0 0 1024 1024"><use href="#ic-b"/></svg>
+              <figcaption>60</figcaption>
+            </figure>
+            <figure>
+              <svg class="icon" style="width:40px" viewBox="0 0 1024 1024"><use href="#ic-b"/></svg>
+              <figcaption>40</figcaption>
+            </figure>
+            <figure>
+              <svg class="icon" style="width:29px" viewBox="0 0 1024 1024"><use href="#ic-b"/></svg>
+              <figcaption>29</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-plate">
+          <svg class="icon" viewBox="0 0 1024 1024"><use href="#ic-c"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="kicker">方向 C</p>
+          <h3>P 与泡</h3>
+          <p class="name">Paopao monogram</p>
+          <p>Paopao 的首字母做成字标：竖干是升起的柱，圆碗是一颗气泡。名字与符号绑死。</p>
+          <div class="sizes">
+            <figure>
+              <svg class="icon" style="width:60px" viewBox="0 0 1024 1024"><use href="#ic-c"/></svg>
+              <figcaption>60</figcaption>
+            </figure>
+            <figure>
+              <svg class="icon" style="width:40px" viewBox="0 0 1024 1024"><use href="#ic-c"/></svg>
+              <figcaption>40</figcaption>
+            </figure>
+            <figure>
+              <svg class="icon" style="width:29px" viewBox="0 0 1024 1024"><use href="#ic-c"/></svg>
+              <figcaption>29</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 02 逐方向展开 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <div>
+        <h2>三个方向的构造</h2>
+        <p>每个方向都只用一种颜色、一条轮廓可以纯粹描出来的形状。</p>
+      </div>
+    </div>
+
+    <div class="dir">
+      <div class="dir-art">
+        <span class="badge">A · Bubble split</span>
+        <svg class="icon" viewBox="0 0 1024 1024"><use href="#ic-a"/></svg>
+      </div>
+      <div class="dir-copy">
+        <p class="kicker">方向 A</p>
+        <h3>泡裂 Bubble split</h3>
+        <p class="names">推荐名字：泡泡音乐 · PAOPAO</p>
+        <p class="desc">
+          圆形是这颗 App 唯一需要的形状——它是气泡、是唱片、也是一次播放的圆按钮。
+          右上角用一颗圆做负形切除，切口朝左上，那里悬着一颗刚离开的小泡。
+          一个动作讲完「泡泡」和「升起来」。
+        </p>
+        <ul class="why">
+          <li><b>可描边</b>：外轮廓是单一半径的圆加一段圆弧，单色印刷、钢印、单线雕刻都成立。</li>
+          <li><b>缺口即方向</b>：负形切口天然引导视线往右上，和播放中「升调、离开」的动势对齐。</li>
+          <li><b>小尺寸安全</b>：主体占画布 59%，60pt 下仍有 5px 实心厚度，不会碎。</li>
+        </ul>
+        <div class="tokens">
+          <span class="chip">主色 #4ADE80</span>
+          <span class="chip">底 #141715</span>
+          <span class="chip">切口角 -42°</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dir">
+      <div class="dir-art">
+        <span class="badge">B · Bubble rise</span>
+        <svg class="icon" viewBox="0 0 1024 1024"><use href="#ic-b"/></svg>
+      </div>
+      <div class="dir-copy">
+        <p class="kicker">方向 B</p>
+        <h3>三泡 Bubble rise</h3>
+        <p class="names">推荐名字：冒泡 · FIZZ</p>
+        <p class="desc">
+          三颗气泡沿 42° 斜线从大到小排开，间距等同、直径按 1 : 0.7 : 0.48 递减，
+          最大那颗留一道同心负形环。它同时是气泡串、是音量条、也是一个可以做成
+          三颗依次浮起动画的图标。
+        </p>
+        <ul class="why">
+          <li><b>最抗缩</b>：三个实心圆在任何尺寸都不依赖细节，29pt 下仍是三颗点。</li>
+          <li><b>有节奏</b>：递增递减的直径比例本身是一种旋律，和「听歌」的语境同构。</li>
+          <li><b>可动</b>：启动画面里三颗依次升起，与 splash 动画天然接得上的唯一方案。</li>
+        </ul>
+        <div class="tokens">
+          <span class="chip">半径 150 / 105 / 72</span>
+          <span class="chip">斜线 42°</span>
+          <span class="chip">比例 1 : 0.70 : 0.48</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dir">
+      <div class="dir-art">
+        <span class="badge">C · Paopao monogram</span>
+        <svg class="icon" viewBox="0 0 1024 1024"><use href="#ic-c"/></svg>
+      </div>
+      <div class="dir-copy">
+        <p class="kicker">方向 C</p>
+        <h3>P 与泡 Paopao monogram</h3>
+        <p class="names">推荐名字：泡泡音乐 · PAOPAO</p>
+        <p class="desc">
+          一个 P：竖干是升起的柱，圆碗是一颗泡，碗心的圆孔是气泡里的空。它是三者里唯一能当
+          「一个字」用的方案，中文名、英文名、应用图标可以用同一个符号收拢。
+        </p>
+        <ul class="why">
+          <li><b>名字即形状</b>：换名成本为零，叫 Paopao 就叫得通，不叫也不会错。</li>
+          <li><b>有字标感</b>：适合出现在启动页、关于页、分享卡片，不只是一个方块图标。</li>
+          <li><b>代价</b>：字形依赖，笔画粗、拐角处理需要按同一套圆角规则严格执行。</li>
+        </ul>
+        <div class="tokens">
+          <span class="chip">竖干 134w / rx 26</span>
+          <span class="chip">碗 352 外径</span>
+          <span class="chip">孔 r=72</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 尺寸与场景 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <div>
+        <h2>尺寸、桌面与底色</h2>
+        <p>同一套尺寸在 29 / 40 / 60 / 1024 上的实际占比；右下角可切换亮色底，检查浅色桌面下的表现。</p>
+      </div>
+    </div>
+
+    <div class="striptest">
+      <figure>
+        <svg class="icon" style="width:29px" viewBox="0 0 1024 1024"><use href="#ic-a"/></svg>
+        <figcaption>29 · 通知</figcaption>
+      </figure>
+      <figure>
+        <svg class="icon" style="width:40px" viewBox="0 0 1024 1024"><use href="#ic-a"/></svg>
+        <figcaption>40 · 设置</figcaption>
+      </figure>
+      <figure>
+        <svg class="icon" style="width:60px" viewBox="0 0 1024 1024"><use href="#ic-a"/></svg>
+        <figcaption>60 · 主屏</figcaption>
+      </figure>
+      <figure>
+        <svg class="icon" style="width:120px" viewBox="0 0 1024 1024"><use href="#ic-a"/></svg>
+        <figcaption>120 · 分享</figcaption>
+      </figure>
+      <figure>
+        <svg class="icon" style="width:180px" viewBox="0 0 1024 1024"><use href="#ic-a"/></svg>
+        <figcaption>180 · App Store</figcaption>
+      </figure>
+    </div>
+
+    <div class="home">
+      <div class="app"><span class="ph"></span><span>照片</span></div>
+      <div class="app"><span class="ph"></span><span>日历</span></div>
+      <div class="app"><span class="ph"></span><span>地图</span></div>
+      <div class="app"><span class="ph"></span><span>时钟</span></div>
+      <div class="app"><svg class="icon" viewBox="0 0 1024 1024"><use href="#ic-a"/></svg><span>泡泡音乐</span></div>
+      <div class="app"><span class="ph"></span><span>备忘录</span></div>
+      <div class="app"><span class="ph"></span><span>天气</span></div>
+      <div class="app"><span class="ph"></span><span>播客</span></div>
+      <div class="app"><span class="ph"></span><span>设置</span></div>
+      <div class="app"><span class="ph"></span><span>浏览器</span></div>
+      <div class="app"><span class="ph"></span><span>钱包</span></div>
+      <div class="app"><span class="ph"></span><span>相机</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 04 组合 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <div>
+        <h2>与名字组合</h2>
+        <p>图标与中英文名的横向组合，用于启动页、关于页、分享卡片；切换底色可看反白。</p>
+      </div>
+    </div>
+
+    <div class="lockups">
+      <div class="lock">
+        <div class="ic"><svg class="icon" viewBox="0 0 1024 1024"><use href="#ic-a"/></svg></div>
+        <div class="txt">
+          <span class="cn">泡泡音乐</span>
+          <span class="en">Paopao · Bubble Music</span>
+        </div>
+        <span class="note">A + 现名</span>
+      </div>
+      <div class="lock">
+        <div class="ic"><svg class="icon" viewBox="0 0 1024 1024"><use href="#ic-c"/></svg></div>
+        <div class="txt">
+          <span class="cn">泡泡音乐</span>
+          <span class="en">Paopao</span>
+        </div>
+        <span class="note">C + 现名</span>
+      </div>
+      <div class="lock">
+        <div class="ic"><svg class="icon" viewBox="0 0 1024 1024"><use href="#ic-b"/></svg></div>
+        <div class="txt">
+          <span class="cn">冒泡</span>
+          <span class="en">Fizz</span>
+        </div>
+        <span class="note">B + 新名</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 色彩 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <div>
+        <h2>配色与变体</h2>
+        <p>沿用应用内已上线的 accent，不另起一套色。图形与底色的两种配比可交叉。</p>
+      </div>
+    </div>
+
+    <div class="pal">
+      <div>
+        <div class="swatch" style="background:#4ADE80"></div>
+        <b>#4ADE80</b><span>泡泡绿 · 主图形（暗底）</span>
+      </div>
+      <div>
+        <div class="swatch" style="background:#22B75C"></div>
+        <b>#22B75C</b><span>深绿 · 亮底图形</span>
+      </div>
+      <div>
+        <div class="swatch" style="background:#141715"></div>
+        <b>#141715</b><span>近黑绿 · 图标底</span>
+      </div>
+      <div>
+        <div class="swatch" style="background:#0B1F13"></div>
+        <b>#0B1F13</b><span>深墨绿 · 反白图形</span>
+      </div>
+    </div>
+
+    <div class="striptest" style="margin-top:16px">
+      <figure>
+        <svg class="icon" style="width:104px;--ic-bg:#141715;--ic-fg:#4ADE80" viewBox="0 0 1024 1024"><use href="#ic-a"/></svg>
+        <figcaption>暗底 · 亮绿</figcaption>
+      </figure>
+      <figure>
+        <svg class="icon" style="width:104px;--ic-bg:#4ADE80;--ic-fg:#0B1F13" viewBox="0 0 1024 1024"><use href="#ic-a"/></svg>
+        <figcaption>绿底 · 反白</figcaption>
+      </figure>
+      <figure>
+        <svg class="icon" style="width:104px;--ic-bg:#4ADE80;--ic-fg:#0B1F13" viewBox="0 0 1024 1024"><use href="#ic-b"/></svg>
+        <figcaption>绿底 · 反白</figcaption>
+      </figure>
+      <figure>
+        <svg class="icon" style="width:104px;--ic-bg:#141715;--ic-fg:#4ADE80" viewBox="0 0 1024 1024"><use href="#ic-c"/></svg>
+        <figcaption>暗底 · 亮绿</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= 06 命名 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <div>
+        <h2>名字</h2>
+        <p>名字和标识可以分开定。下面是五个候选，按「是否需要重新建立认知」排序。</p>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%">中文名</th>
+          <th style="width:20%">英文 / 罗马字</th>
+          <th style="width:30%">画面</th>
+          <th>代价</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="pick">
+          <td><b>泡泡音乐</b>（沿用）</td>
+          <td><span class="lat">PAOPAO</span></td>
+          <td>直白，用户已经认识；与图标里那颗泡直接对得上。</td>
+          <td class="no">「泡泡」偏可爱，听起来像休闲小应用；靠视觉和排版去稳。</td>
+        </tr>
+        <tr>
+          <td><b>声泡</b></td>
+          <td><span class="lat">SHENGPAO / SONORA</span></td>
+          <td>两个字，声音 + 气泡，比「泡泡音乐」更像产品名。</td>
+          <td class="no">Sonora 有同名厂商与地名，英文必须自造词。</td>
+        </tr>
+        <tr>
+          <td><b>冒泡</b></td>
+          <td><span class="lat">FIZZ</span></td>
+          <td>有动作感，和 B 方案的三颗升起气泡是一句话。</td>
+          <td class="no">Fizz 在音频类目里略常见；中文名偏动词，弱产品感。</td>
+        </tr>
+        <tr>
+          <td><b>浮音</b></td>
+          <td><span class="lat">FLOATONE</span></td>
+          <td>轻盈、漂着的声音，气质最安静。</td>
+          <td class="no">音乐指向弱，容易被当成助眠或白噪类。</td>
+        </tr>
+        <tr>
+          <td><b>泡岛</b></td>
+          <td><span class="lat">BUBBLEISLE</span></td>
+          <td>浮在水面的岛，即 `brand/` 里已有方案的概念。</td>
+          <td class="no">概念比名字好听；岛的形状在图标里做不出辨识度。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:24px;color:var(--muted);font-size:13.5px;max-width:62ch">
+      我的建议：<b style="color:var(--fg)">中文名保留「泡泡音乐」，英文名统一写成 PAOPAO</b>。
+      已经装出去的应用换了名字，等于把用户已有的记忆清空；换标识足以解决「不好看」，
+      换名只在确定要重做定位时才划算。如果你想连名字一起换，「冒泡 / Fizz」与方向 B
+      是唯一读起来像同一个人起的。
+    </p>
+  </section>
+
+  <!-- ================= 07 落地 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">07</span>
+      <div>
+        <h2>要改的文件</h2>
+        <p>选定方向后按这张单子替换，Swift 与 RN 两端各有一套图标。</p>
+      </div>
+    </div>
+
+    <div class="ship">
+      <article>
+        <h4>RN / Expo</h4>
+        <ul>
+          <li>assets/icon.png · 1024</li>
+          <li>assets/adaptive-icon.png · 前景</li>
+          <li>assets/favicon.png</li>
+          <li>assets/splash-transparent.png</li>
+        </ul>
+      </article>
+      <article>
+        <h4>Swift 工程</h4>
+        <ul>
+          <li>BubbleMusicSwift/Assets.xcassets/AppIcon.appiconset/</li>
+          <li>brand/AppIcon-1024.png</li>
+          <li>brand/*-mark.svg · *-icon.svg</li>
+        </ul>
+      </article>
+      <article>
+        <h4>iOS 打包</h4>
+        <ul>
+          <li>ios/app/Images.xcassets/AppIcon.appiconset/</li>
+          <li>App-Icon-1024x1024@1x.png</li>
+          <li>Info.plist · CFBundleDisplayName</li>
+        </ul>
+      </article>
+      <article>
+        <h4>Android</h4>
+        <ul>
+          <li>android/app/src/main/res/mipmap-*/</li>
+          <li>ic_launcher_foreground</li>
+          <li>adaptiveIcon.backgroundColor</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>图标为矢量原稿，选定方向后可导出 1024 / 180 / 120 / 60 / 29 全套与单色描边版。</span>
+    <span class="sig">Paopao · identity · r1</span>
+  </footer>
+</div>
+
+<div class="dock" role="group" aria-label="预览底色">
+  <button type="button" data-plate="dark" aria-pressed="true">暗底</button>
+  <button type="button" data-plate="light" aria-pressed="false">亮底</button>
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('.dock button');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var light = btn.getAttribute('data-plate') === 'light';
+        root.classList.toggle('light-plate', light);
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

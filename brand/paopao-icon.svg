@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="泡泡音乐 Paopao">
+  <title>泡泡音乐 Paopao</title>
+  <desc>一个 P：竖干是升起的柱，右上的圆碗是一颗气泡。</desc>
+  <rect width="1024" height="1024" fill="#141715"/>
+  <g fill="#4ADE80">
+    <rect x="308" y="238" width="134" height="548" rx="26"/>
+    <path fill-rule="evenodd" d="M410 238 H539 A176 176 0 0 1 539 590 H410 Z M577 342 a72 72 0 1 0 0 144 a72 72 0 1 0 0 -144 Z"/>
+  </g>
+</svg>
